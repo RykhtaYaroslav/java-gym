@@ -3,7 +3,7 @@ package ru.yandex.practicum;
 import java.util.*;
 
 public class Timetable {
-    private static final Map<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
+    private final Map<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
 
     public Timetable() {
         for (DayOfWeek dayOfWeek : DayOfWeek.values()) {
@@ -48,7 +48,7 @@ public class Timetable {
     }
 
     // для сравнения коучей по количеству тренировок в порядке уменьшения тренировок
-    Comparator<Coach> trainComparator = new Comparator<Coach>() {
+    private final Comparator<Coach> trainComparator = new Comparator<Coach>() {
         @Override
         public int compare(Coach c1, Coach c2) {
             int diff = Integer.compare(c2.getTrainSessionsCount(), c1.getTrainSessionsCount());
